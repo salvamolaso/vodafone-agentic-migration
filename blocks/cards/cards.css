@@ -1,19 +1,29 @@
+/*
+ * Cards Block - Vodafone
+ * Supports: icon quick-links, product photo grid, feature benefit cards,
+ * and "no-images" pricing/plan cards
+ */
+
+/* ===== Base Cards ===== */
 .cards > ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-100);
+  border-radius: var(--border-radius-m);
+  overflow: hidden;
+  transition: box-shadow var(--transition-base);
 }
 
-.cards .cards-card-body {
-  margin: 16px;
+.cards > ul > li:hover {
+  box-shadow: var(--shadow-md);
 }
 
 .cards .cards-card-image {
@@ -24,4 +34,177 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.cards .cards-card-body {
+  padding: var(--spacing-m);
+}
+
+.cards .cards-card-body p {
+  margin: 8px 0;
+  font-size: var(--body-font-size-s);
+  color: var(--text-color-secondary);
+}
+
+.cards .cards-card-body p:first-child {
+  margin-top: 0;
+}
+
+.cards .cards-card-body strong {
+  color: var(--text-color);
+  font-weight: 700;
+  font-size: var(--body-font-size-m);
+}
+
+.cards .cards-card-body a:any-link {
+  color: var(--link-color);
+  font-size: var(--body-font-size-s);
+  text-decoration: underline;
+}
+
+.cards .cards-card-body a:hover {
+  color: var(--link-hover-color);
+}
+
+/* ===== Icon Cards variant (icon quick-links) ===== */
+/* When cards have small SVG icons and short text, display as horizontal bar */
+.cards:has(> ul > li .cards-card-image img[src*="icon"]) > ul,
+.cards:has(> ul > li .cards-card-image img[src*="svg"]) > ul {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--color-gray-100);
+  border-radius: var(--border-radius-m);
+  overflow: hidden;
+}
+
+.cards > ul > li:has(.cards-card-image img[src*="icon"]),
+.cards > ul > li:has(.cards-card-image img[src*="svg"]) {
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-s);
+  padding: var(--spacing-m);
+  border-right: 1px solid var(--color-gray-100);
+}
+
+.cards > ul > li:has(.cards-card-image img[src*="icon"]):last-child,
+.cards > ul > li:has(.cards-card-image img[src*="svg"]):last-child {
+  border-right: none;
+}
+
+.cards > ul > li:has(.cards-card-image img[src*="icon"]) .cards-card-image,
+.cards > ul > li:has(.cards-card-image img[src*="svg"]) .cards-card-image {
+  flex-shrink: 0;
+}
+
+.cards > ul > li:has(.cards-card-image img[src*="icon"]) .cards-card-image img,
+.cards > ul > li:has(.cards-card-image img[src*="svg"]) .cards-card-image img {
+  width: 32px;
+  height: 32px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.cards > ul > li:has(.cards-card-image img[src*="icon"]) .cards-card-body,
+.cards > ul > li:has(.cards-card-image img[src*="svg"]) .cards-card-body {
+  padding: 0;
+}
+
+.cards > ul > li:has(.cards-card-image img[src*="icon"]):hover,
+.cards > ul > li:has(.cards-card-image img[src*="svg"]):hover {
+  box-shadow: none;
+  background-color: var(--color-light-gray);
+}
+
+/* ===== No-images variant (pricing/plan cards) ===== */
+.cards.no-images > ul {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+}
+
+.cards.no-images > ul::-webkit-scrollbar {
+  height: 4px;
+}
+
+.cards.no-images > ul::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray-200);
+  border-radius: var(--border-radius-pill);
+}
+
+.cards.no-images > ul > li {
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+  border: 1px solid var(--color-gray-100);
+  border-radius: var(--border-radius-l);
+  padding: var(--spacing-l);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+}
+
+.cards.no-images > ul > li:hover {
+  border-color: var(--color-red);
+  box-shadow: var(--shadow-md);
+}
+
+.cards.no-images .cards-card-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.cards.no-images .cards-card-body strong {
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.cards.no-images .cards-card-body p {
+  font-size: var(--body-font-size-s);
+  color: var(--text-color-secondary);
+  margin: 0;
+}
+
+/* CTA buttons in no-images cards */
+.cards.no-images .cards-card-body a.button:any-link {
+  display: block;
+  text-align: center;
+  margin: 4px 0;
+}
+
+/* Second column (empty in no-images) is hidden */
+.cards.no-images > ul > li > div:last-child:empty {
+  display: none;
+}
+
+/* Desktop */
+@media (width >= 600px) {
+  .cards.no-images > ul {
+    flex-wrap: nowrap;
+  }
+
+  .cards.no-images > ul > li {
+    flex: 1 1 0;
+    min-width: 220px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards > ul {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .cards.no-images > ul > li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
 }

@@ -1,75 +1,129 @@
 /*
- * Copyright 2020 Adobe. All rights reserved.
- * This file is licensed to you under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License. You may obtain a copy
- * of the License at http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
- * OF ANY KIND, either express or implied. See the License for the specific language
- * governing permissions and limitations under the License.
+ * Vodafone Spain - Edge Delivery Services Design System
+ * Migrated from https://www.vodafone.es/c/particulares/es/
  */
 
 :root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  /* colors - brand */
+  --color-red: #e60000;
+  --color-red-dark: #bd0000;
+  --color-red-light: #ea1a1a;
+  --color-green: #008a00;
+  --color-green-dark: #428600;
+  --color-teal: #00697c;
+  --color-teal-light: #0096ad;
+  --color-blue: #3860be;
+  --color-orange: #eb9700;
+
+  /* colors - neutral */
+  --color-black: #000;
+  --color-near-black: #0d0d0d;
+  --color-dark-gray: #222;
+  --color-gray-700: #333;
+  --color-gray-600: #4a4d4e;
+  --color-gray-500: #555;
+  --color-gray-400: #666;
+  --color-gray-300: #888;
+  --color-gray-200: #bebebe;
+  --color-gray-100: #ccc;
+  --color-light-gray: #f2f2f2;
+  --color-lighter-gray: #f4f4f4;
+  --color-white: #fff;
+
+  /* semantic colors */
+  --background-color: var(--color-white);
+  --light-color: var(--color-light-gray);
+  --dark-color: var(--color-near-black);
+  --text-color: var(--color-near-black);
+  --text-color-secondary: var(--color-gray-700);
+  --text-color-muted: var(--color-gray-400);
+  --link-color: var(--color-red);
+  --link-hover-color: var(--color-red-dark);
 
   /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --body-font-family: Vodafone, vodafone-fallback, Helvetica, Arial, sans-serif;
+  --heading-font-family: Vodafone, vodafone-fallback, Helvetica, Arial, sans-serif;
 
   /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  --body-font-size-l: 20px;
+  --body-font-size-m: 18px;
+  --body-font-size-s: 16px;
+  --body-font-size-xs: 14px;
 
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  /* heading sizes - mobile first */
+  --heading-font-size-xxl: 40px;
+  --heading-font-size-xl: 32px;
+  --heading-font-size-l: 28px;
+  --heading-font-size-m: 24px;
+  --heading-font-size-s: 20px;
+  --heading-font-size-xs: 18px;
 
-  /* nav height */
+  /* line heights */
+  --heading-line-height: 1.15;
+  --body-line-height: 1.44;
+
+  /* spacing */
+  --spacing-xs: 4px;
+  --spacing-s: 8px;
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  --spacing-xxxl: 64px;
+
+  /* layout */
+  --content-max-width: 1200px;
   --nav-height: 64px;
+
+  /* borders */
+  --border-radius-s: 4px;
+  --border-radius-m: 8px;
+  --border-radius-l: 16px;
+  --border-radius-pill: 100px;
+
+  /* shadows */
+  --shadow-sm: 0 1px 3px rgba(0 0 0 / 10%);
+  --shadow-md: 0 4px 12px rgba(0 0 0 / 10%);
+  --shadow-lg: 0 8px 24px rgba(0 0 0 / 12%);
+
+  /* transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* buttons */
+  --button-border-radius: var(--border-radius-pill);
+  --button-padding: 8px 28px;
+  --button-font-size: 18px;
+  --button-min-width: 152px;
+  --button-transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+
+  /* focus */
+  --focus-outline: 2px solid var(--color-near-black);
+  --focus-outline-offset: 2px;
 }
 
 /* fallback fonts */
 @font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
+  font-family: vodafone-fallback;
+  size-adjust: 99%;
   src: local('Arial');
 }
 
-@font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
-}
-
+/* desktop overrides */
 @media (width >= 900px) {
   :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
+    --heading-font-size-xxl: 56px;
+    --heading-font-size-xl: 40px;
+    --heading-font-size-l: 32px;
+    --heading-font-size-m: 28px;
+    --heading-font-size-s: 24px;
+    --heading-font-size-xs: 20px;
+    --nav-height: 80px;
   }
 }
 
+/* base reset */
 body {
   display: none;
   margin: 0;
@@ -77,7 +131,9 @@ body {
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  line-height: var(--body-line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body.appear {
@@ -98,6 +154,7 @@ footer .footer[data-block-status="loaded"] {
   visibility: visible;
 }
 
+/* headings */
 h1,
 h2,
 h3,
@@ -107,18 +164,40 @@ h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
-  scroll-margin: 40px;
+  font-weight: 700;
+  line-height: var(--heading-line-height);
+  color: var(--text-color);
+  scroll-margin: calc(var(--nav-height) + 16px);
 }
 
-h1 { font-size: var(--heading-font-size-xxl); }
-h2 { font-size: var(--heading-font-size-xl); }
-h3 { font-size: var(--heading-font-size-l); }
-h4 { font-size: var(--heading-font-size-m); }
-h5 { font-size: var(--heading-font-size-s); }
-h6 { font-size: var(--heading-font-size-xs); }
+h1 {
+  font-size: var(--heading-font-size-xxl);
+  line-height: 1.14;
+}
 
+h2 {
+  font-size: var(--heading-font-size-xl);
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+h3 {
+  font-size: var(--heading-font-size-l);
+}
+
+h4 {
+  font-size: var(--heading-font-size-m);
+}
+
+h5 {
+  font-size: var(--heading-font-size-s);
+}
+
+h6 {
+  font-size: var(--heading-font-size-xs);
+}
+
+/* body text */
 p,
 dl,
 ol,
@@ -129,19 +208,24 @@ blockquote {
   margin-bottom: 0.25em;
 }
 
+p {
+  color: var(--text-color-secondary);
+}
+
 code,
 pre {
   font-size: var(--body-font-size-s);
 }
 
 pre {
-  padding: 16px;
-  border-radius: 8px;
+  padding: var(--spacing-m);
+  border-radius: var(--border-radius-m);
   background-color: var(--light-color);
   overflow-x: auto;
   white-space: pre;
 }
 
+/* main layout */
 main > div {
   margin: 40px 16px;
 }
@@ -158,6 +242,7 @@ a:any-link {
   color: var(--link-color);
   text-decoration: none;
   overflow-wrap: break-word;
+  transition: color var(--transition-base);
 }
 
 a:hover {
@@ -165,51 +250,99 @@ a:hover {
   text-decoration: underline;
 }
 
-/* buttons */
+a:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+  border-radius: 2px;
+}
+
+/* buttons - primary */
 a.button:any-link,
 button {
   box-sizing: border-box;
   display: inline-block;
   max-width: 100%;
   margin: 12px 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
+  border: 2px solid var(--color-red);
+  border-radius: var(--button-border-radius);
+  padding: var(--button-padding);
+  min-width: var(--button-min-width);
   font-family: var(--body-font-family);
   font-style: normal;
-  font-weight: 500;
-  line-height: 1.25;
+  font-weight: 400;
+  font-size: var(--button-font-size);
+  line-height: 1.44;
   text-align: center;
   text-decoration: none;
-  background-color: var(--link-color);
-  color: var(--background-color);
+  background-color: var(--color-red);
+  color: var(--color-white);
   cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: var(--button-transition);
 }
 
 a.button:hover,
 a.button:focus,
 button:hover,
 button:focus {
-  background-color: var(--link-hover-color);
+  background-color: var(--color-red-dark);
+  border-color: var(--color-red-dark);
+  color: var(--color-white);
   cursor: pointer;
+}
+
+a.button:focus-visible,
+button:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
 }
 
 button:disabled,
 button:disabled:hover {
-  background-color: var(--light-color);
-  cursor: unset;
+  background-color: var(--color-gray-200);
+  border-color: var(--color-gray-200);
+  color: var(--color-gray-400);
+  cursor: not-allowed;
 }
 
+/* buttons - secondary (outline) */
 a.button.secondary,
 button.secondary {
-  background-color: unset;
-  border: 2px solid currentcolor;
-  color: var(--text-color);
+  background-color: transparent;
+  border: 2px solid var(--color-near-black);
+  color: var(--color-near-black);
 }
 
+a.button.secondary:hover,
+a.button.secondary:focus,
+button.secondary:hover,
+button.secondary:focus {
+  background-color: var(--color-near-black);
+  border-color: var(--color-near-black);
+  color: var(--color-white);
+}
+
+/* buttons - tertiary (text link) */
+a.button.tertiary,
+button.tertiary {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-near-black);
+  padding: 8px 0;
+  min-width: auto;
+  text-decoration: underline;
+}
+
+a.button.tertiary:hover,
+button.tertiary:hover {
+  color: var(--color-red);
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* images */
 main img {
   max-width: 100%;
   width: auto;
@@ -233,9 +366,9 @@ main > .section {
 }
 
 main > .section > div {
-  max-width: 1200px;
+  max-width: var(--content-max-width);
   margin: auto;
-  padding: 0 24px;
+  padding: 0 var(--spacing-m);
 }
 
 main > .section:first-of-type {
@@ -244,14 +377,115 @@ main > .section:first-of-type {
 
 @media (width >= 900px) {
   main > .section > div {
-    padding: 0 32px;
+    padding: 0 var(--spacing-xl);
   }
 }
 
-/* section metadata */
+/* section variants */
 main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+main .section.dark {
+  background-color: var(--dark-color);
+  color: var(--color-white);
+  margin: 0;
+  padding: 40px 0;
+}
+
+main .section.dark h1,
+main .section.dark h2,
+main .section.dark h3,
+main .section.dark h4,
+main .section.dark h5,
+main .section.dark h6 {
+  color: var(--color-white);
+}
+
+main .section.dark p {
+  color: var(--color-gray-200);
+}
+
+main .section.dark a:any-link {
+  color: var(--color-white);
+}
+
+main .section.dark a.button:any-link {
+  background-color: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-near-black);
+}
+
+main .section.dark a.button:hover {
+  background-color: var(--color-light-gray);
+  border-color: var(--color-light-gray);
+}
+
+main .section.dark a.button.secondary {
+  background-color: transparent;
+  border-color: var(--color-white);
+  color: var(--color-white);
+}
+
+main .section.dark a.button.secondary:hover {
+  background-color: var(--color-white);
+  color: var(--color-near-black);
+}
+
+main .section.red {
+  background-color: var(--color-red);
+  color: var(--color-white);
+  margin: 0;
+  padding: 40px 0;
+}
+
+main .section.red h1,
+main .section.red h2,
+main .section.red h3,
+main .section.red h4,
+main .section.red h5,
+main .section.red h6,
+main .section.red p {
+  color: var(--color-white);
+}
+
+main .section.red a.button:any-link {
+  background-color: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-red);
+}
+
+main .section.red a.button:hover {
+  background-color: var(--color-light-gray);
+  border-color: var(--color-light-gray);
+}
+
+/* hr */
+hr {
+  border: none;
+  border-top: 1px solid var(--color-gray-100);
+  margin: var(--spacing-xl) 0;
+}
+
+/* lists */
+ul,
+ol {
+  padding-left: 1.5em;
+}
+
+li {
+  margin-bottom: 0.5em;
+  color: var(--text-color-secondary);
+}
+
+/* blockquote */
+blockquote {
+  border-left: 4px solid var(--color-red);
+  padding-left: var(--spacing-m);
+  margin-left: 0;
+  font-style: normal;
+  color: var(--text-color-secondary);
 }
