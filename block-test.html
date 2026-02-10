@@ -321,5 +321,29 @@
       </div>
     </div>
   </main>
+  <script>
+    // Apply semantic classes to no-images pricing cards (mirrors cards.js decoration)
+    document.querySelectorAll('.cards.no-images .cards-card-body').forEach((body) => {
+      const paragraphs = [...body.querySelectorAll(':scope > p')];
+      let priceIdx = -1;
+      paragraphs.forEach((p, i) => {
+        const strong = p.querySelector('strong');
+        if (strong && /^\d+$/.test(strong.textContent.trim()) && p.textContent.includes('€')) {
+          priceIdx = i;
+        }
+      });
+      if (priceIdx >= 0) {
+        for (let i = 0; i < priceIdx; i++) paragraphs[i].classList.add('card-label');
+        paragraphs[priceIdx].classList.add('card-price');
+        if (priceIdx + 1 < paragraphs.length && !paragraphs[priceIdx + 1].querySelector('a')) {
+          paragraphs[priceIdx + 1].classList.add('card-subtitle');
+        }
+      }
+      for (let i = paragraphs.length - 1; i >= 0; i--) {
+        if (paragraphs[i].querySelector('a')) paragraphs[i].classList.add('card-cta');
+        else break;
+      }
+    });
+  </script>
 </body>
 </html>

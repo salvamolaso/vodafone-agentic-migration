@@ -138,16 +138,18 @@
   border-radius: var(--border-radius-pill);
 }
 
+/* Card item */
 .cards.no-images > ul > li {
   flex: 0 0 280px;
   scroll-snap-align: start;
-  border: 1px solid var(--color-gray-100);
-  border-radius: var(--border-radius-l);
-  padding: var(--spacing-l);
+  background-color: var(--color-white);
+  border: 1px solid #eee;
+  border-radius: 24px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 320px;
+  min-height: 360px;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .cards.no-images > ul > li:hover {
@@ -155,30 +157,124 @@
   box-shadow: var(--shadow-md);
 }
 
+/* Card body layout */
 .cards.no-images .cards-card-body {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
   flex: 1;
+  font-size: var(--body-font-size-m);
+  line-height: 1.5;
+  color: var(--text-color);
 }
 
+/* Base paragraph styling for no-images cards */
+.cards.no-images .cards-card-body p {
+  font-size: var(--body-font-size-s);
+  color: var(--text-color);
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+/* Label/badge (e.g., "Tarifa exclusiva web", "La más vendida") */
+.cards.no-images .cards-card-body p.card-label {
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  color: var(--color-red);
+  margin: 0 0 4px;
+}
+
+/* Price paragraph */
+.cards.no-images .cards-card-body p.card-price {
+  font-size: var(--body-font-size-m);
+  color: var(--text-color);
+  margin: 0 0 2px;
+}
+
+/* Large price number */
+.cards.no-images .cards-card-body p.card-price strong {
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--text-color);
+  line-height: 1;
+  letter-spacing: -1px;
+  vertical-align: baseline;
+}
+
+/* Subtitle (e.g., "Precio final", "3 meses, luego 56€") */
+.cards.no-images .cards-card-body p.card-subtitle {
+  font-size: var(--body-font-size-xs);
+  color: var(--text-color-muted);
+  margin: 0 0 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-gray-100);
+}
+
+/* Bold feature values (e.g., "600Mb", "ilimitadas", "TV") */
 .cards.no-images .cards-card-body strong {
   font-weight: 700;
   color: var(--text-color);
 }
 
-.cards.no-images .cards-card-body p {
-  font-size: var(--body-font-size-s);
-  color: var(--text-color-secondary);
-  margin: 0;
+/* CTA paragraphs - push first one to bottom */
+.cards.no-images .cards-card-body p.card-cta {
+  margin-bottom: 0;
 }
 
-/* CTA buttons in no-images cards */
-.cards.no-images .cards-card-body a.button:any-link {
+.cards.no-images .cards-card-body p.card-cta:first-of-type,
+.cards.no-images .cards-card-body p.card-cta:not(.card-cta + .card-cta) {
+  margin-top: auto;
+}
+
+.cards.no-images .cards-card-body p.card-cta + p.card-cta {
+  margin-top: 8px;
+}
+
+/* Button container paragraphs - push to bottom */
+.cards.no-images .cards-card-body .button-container {
+  margin-top: auto;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.cards.no-images .cards-card-body .button-container + .button-container {
+  margin-top: 8px;
+}
+
+/* All CTA links in no-images cards - full-width pill buttons */
+.cards.no-images .cards-card-body p.card-cta a:any-link {
   display: block;
   text-align: center;
-  margin: 4px 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 28px;
+  border-radius: var(--border-radius-pill);
+  font-size: var(--button-font-size);
+  text-decoration: none;
+  transition: var(--button-transition);
+}
+
+/* Second-to-last CTA as secondary (outline) button */
+.cards.no-images .cards-card-body p.card-cta:nth-last-of-type(2) a:any-link {
+  background-color: transparent;
+  border: 2px solid var(--color-near-black);
+  color: var(--color-near-black);
+}
+
+.cards.no-images .cards-card-body p.card-cta:nth-last-of-type(2) a:hover {
+  background-color: var(--color-near-black);
+  color: var(--color-white);
+}
+
+/* Last CTA as primary (red) button */
+.cards.no-images .cards-card-body p.card-cta:last-of-type a:any-link {
+  background-color: var(--color-red);
+  border: 2px solid var(--color-red);
+  color: var(--color-white);
+}
+
+.cards.no-images .cards-card-body p.card-cta:last-of-type a:hover {
+  background-color: var(--color-red-dark);
+  border-color: var(--color-red-dark);
 }
 
 /* Second column (empty in no-images) is hidden */
@@ -206,5 +302,9 @@
   .cards.no-images > ul > li {
     flex: 1 1 0;
     min-width: 0;
+  }
+
+  .cards.no-images .cards-card-body p.card-price strong {
+    font-size: 64px;
   }
 }
