@@ -1,6 +1,47 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 
+/**
+ * Splits flat content with <br> tags into <p> elements.
+ * Handles two cases:
+ * 1. Body has no <p> children — raw inline nodes with <br> separators
+ * 2. Body has a single <p> containing <br> tags — browser auto-wrapped inline content
+ */
+function wrapBrContentInParagraphs(body) {
+  const directParagraphs = body.querySelectorAll(':scope > p');
+
+  // Determine which nodes to split: either the body's childNodes directly,
+  // or the contents of a single auto-wrapped <p> that contains <br> tags.
+  let sourceNode;
+  if (directParagraphs.length === 0) {
+    sourceNode = body;
+  } else if (directParagraphs.length === 1 && directParagraphs[0].querySelector('br')) {
+    sourceNode = directParagraphs[0];
+  } else {
+    return; // Already has properly structured paragraphs
+  }
+
+  const fragment = document.createDocumentFragment();
+  let current = document.createElement('p');
+
+  [...sourceNode.childNodes].forEach((node) => {
+    if (node.nodeName === 'BR') {
+      if (current.childNodes.length > 0) {
+        fragment.append(current);
+        current = document.createElement('p');
+      }
+    } else {
+      current.append(node.cloneNode(true));
+    }
+  });
+  if (current.childNodes.length > 0) {
+    fragment.append(current);
+  }
+
+  body.replaceChildren(fragment);
+}
+
 function decorateNoImagesCard(body) {
+  wrapBrContentInParagraphs(body);
   const paragraphs = [...body.querySelectorAll(':scope > p')];
   let priceIdx = -1;
 
