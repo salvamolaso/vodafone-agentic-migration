@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vodafone Design System Test</title>
+  <link rel="stylesheet" href="/styles/fonts.css">
+  <link rel="stylesheet" href="/styles/styles.css">
+  <style>
+    body { display: block !important; }
+    main > .section { margin: 40px 0; }
+    main > .section > div { max-width: 1200px; margin: auto; padding: 0 32px; }
+    main > .section:first-of-type { margin-top: 0; }
+    main .section.light { background-color: var(--light-color); margin: 0; padding: 40px 0; }
+    main .section.dark { background-color: var(--dark-color); color: var(--color-white); margin: 0; padding: 40px 0; }
+    main .section.dark h1, main .section.dark h2, main .section.dark h3, main .section.dark p { color: var(--color-white); }
+    main .section.dark a.button { background-color: var(--color-white); border-color: var(--color-white); color: var(--color-near-black); }
+    main .section.dark a.button.secondary { background-color: transparent; border-color: var(--color-white); color: var(--color-white); }
+    main .section.red { background-color: var(--color-red); color: var(--color-white); margin: 0; padding: 40px 0; }
+    main .section.red h1, main .section.red h2, main .section.red h3, main .section.red p { color: var(--color-white); }
+    main .section.red a.button { background-color: var(--color-white); border-color: var(--color-white); color: var(--color-red); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="section">
+      <div>
+        <h1>Vodafone Design System</h1>
+        <p>Migrated from vodafone.es - testing typography, colors, buttons, and section variants.</p>
+        <p><a href="#" class="button">Lo quiero</a> <a href="#" class="button secondary">Más info</a></p>
+      </div>
+    </div>
+    <div class="section">
+      <div>
+        <h2>Typography Scale</h2>
+        <h1>H1 - Vodafone Bold 56px</h1>
+        <h2>H2 - Vodafone Light 40px</h2>
+        <h3>H3 - Vodafone Bold 32px</h3>
+        <h4>H4 - Vodafone Bold 28px</h4>
+        <h5>H5 - Vodafone Bold 24px</h5>
+        <h6>H6 - Vodafone Bold 20px</h6>
+        <p>Body text in Vodafone Regular 18px. Descubre nuestros planes de fibra + móvil, con o sin televisión, y configura tu tarifa a medida al mejor precio.</p>
+        <p><strong>Bold body text in Vodafone Bold weight.</strong></p>
+        <p><a href="#">Red link text with hover transition</a></p>
+      </div>
+    </div>
+    <div class="section">
+      <div>
+        <h2>Button Variants</h2>
+        <p><a href="#" class="button">Primary Button</a></p>
+        <p><a href="#" class="button secondary">Secondary Button</a></p>
+        <p><a href="#" class="button tertiary">Tertiary Button</a></p>
+      </div>
+    </div>
+    <div class="section light">
+      <div>
+        <h2>Light Section (F2F2F2)</h2>
+        <p>Content on Vodafone's signature light gray background.</p>
+        <p><a href="#" class="button">Primary on Light</a> <a href="#" class="button secondary">Secondary on Light</a></p>
+      </div>
+    </div>
+    <div class="section dark">
+      <div>
+        <h2>Dark Section (0D0D0D)</h2>
+        <p>Content on Vodafone's near-black dark background with white text.</p>
+        <p><a href="#" class="button">Primary on Dark</a> <a href="#" class="button secondary">Secondary on Dark</a></p>
+      </div>
+    </div>
+    <div class="section red">
+      <div>
+        <h2>Red Brand Section (E60000)</h2>
+        <p>Content on Vodafone's signature red background.</p>
+        <p><a href="#" class="button">Button on Red</a></p>
+      </div>
+    </div>
+    <div class="section">
+      <div>
+        <h2>Color Palette</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0;">
+          <div style="width: 100px; text-align: center;">
+            <div style="width: 100px; height: 60px; background: #e60000; border-radius: 8px;"></div>
+            <small>Red #E60000</small>
+          </div>
+          <div style="width: 100px; text-align: center;">
+            <div style="width: 100px; height: 60px; background: #bd0000; border-radius: 8px;"></div>
+            <small>Red Dark #BD0000</small>
+          </div>
+          <div style="width: 100px; text-align: center;">
+            <div style="width: 100px; height: 60px; background: #0d0d0d; border-radius: 8px;"></div>
+            <small>Near Black #0D0D0D</small>
+          </div>
+          <div style="width: 100px; text-align: center;">
+            <div style="width: 100px; height: 60px; background: #333; border-radius: 8px;"></div>
+            <small>Gray 700 #333</small>
+          </div>
+          <div style="width: 100px; text-align: center;">
+            <div style="width: 100px; height: 60px; background: #666; border-radius: 8px;"></div>
+            <small>Gray 400 #666</small>
+          </div>
+          <div style="width: 100px; text-align: center;">
+            <div style="width: 100px; height: 60px; background: #f2f2f2; border-radius: 8px; border: 1px solid #ccc;"></div>
+            <small>Light #F2F2F2</small>
+          </div>
+          <div style="width: 100px; text-align: center;">
+            <div style="width: 100px; height: 60px; background: #008a00; border-radius: 8px;"></div>
+            <small>Green #008A00</small>
+          </div>
+          <div style="width: 100px; text-align: center;">
+            <div style="width: 100px; height: 60px; background: #00697c; border-radius: 8px;"></div>
+            <small>Teal #00697C</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

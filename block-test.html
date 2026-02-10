@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vodafone Block Design Test</title>
+  <link rel="stylesheet" href="/styles/fonts.css">
+  <link rel="stylesheet" href="/styles/styles.css">
+  <link rel="stylesheet" href="/blocks/carousel/carousel.css">
+  <link rel="stylesheet" href="/blocks/cards/cards.css">
+  <link rel="stylesheet" href="/blocks/columns/columns.css">
+  <style>
+    body { display: block !important; }
+    main > .section { margin: 40px 0; }
+    main > .section > div { max-width: 1200px; margin: auto; padding: 0 32px; }
+    main > .section:first-of-type { margin-top: 0; }
+    .test-label { background: var(--color-near-black); color: var(--color-white); padding: 4px 12px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 16px; border-radius: 4px; }
+    main .section.light { background-color: var(--light-color); margin: 0; padding: 40px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- CAROUSEL BLOCK -->
+    <div class="section">
+      <div>
+        <span class="test-label">CAROUSEL BLOCK</span>
+        <div class="carousel block" data-block-name="carousel" data-block-status="loaded">
+          <div class="carousel-slides-container">
+            <div class="carousel-navigation-buttons">
+              <button type="button" class="slide-prev" aria-label="Previous Slide"></button>
+              <button type="button" class="slide-next" aria-label="Next Slide"></button>
+            </div>
+            <ul class="carousel-slides">
+              <li class="carousel-slide" data-slide-index="0" aria-hidden="false">
+                <div class="carousel-slide-image">
+                  <picture>
+                    <img src="https://www.vodafone.es/c/statics/imagen/herobanner-netflix-m.jpg?v=20260108043135" alt="Hero Banner" loading="eager">
+                  </picture>
+                </div>
+                <div class="carousel-slide-content">
+                  <p>-30% Oferta especial</p>
+                  <p><strong>Fibra 600Mb, 2 líneas ilimitadas y TV</strong></p>
+                  <p><strong>Con Netflix o elige HBO Max, Disney+ o Prime.</strong> Primeros 60GB a velocidad 5G</p>
+                  <p><strong style="font-size: 40px;">39</strong>€/mes</p>
+                  <p><strong>Precio especial 3 meses, luego 56€</strong></p>
+                  <p><a href="#" class="button secondary">Más info</a> <a href="#" class="button">Lo quiero</a></p>
+                </div>
+              </li>
+              <li class="carousel-slide" data-slide-index="1" aria-hidden="true">
+                <div class="carousel-slide-image">
+                  <picture>
+                    <img src="https://www.vodafone.es/c/statics/imagen/herobanner-toda-tv-m.jpg?v=20260107121537" alt="Hero Banner 2" loading="lazy">
+                  </picture>
+                </div>
+                <div class="carousel-slide-content">
+                  <p>-29% Oferta especial</p>
+                  <p><strong>Fibra 600Mb, 2 líneas ilimitadas y TV</strong></p>
+                  <p><strong>Con Disney+, Prime y Netflix.</strong> Primeros 160GB a velocidad 5G</p>
+                  <p><strong style="font-size: 40px;">49</strong>€/mes</p>
+                  <p><a href="#" class="button secondary">Más info</a> <a href="#" class="button">Lo quiero</a></p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <nav>
+            <ol class="carousel-slide-indicators">
+              <li class="carousel-slide-indicator" data-target-slide="0"><button type="button" disabled>1</button></li>
+              <li class="carousel-slide-indicator" data-target-slide="1"><button type="button">2</button></li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARDS BLOCK - Icon Quick Links -->
+    <div class="section">
+      <div>
+        <span class="test-label">CARDS BLOCK - Icon Quick Links</span>
+        <div class="cards block" data-block-name="cards" data-block-status="loaded">
+          <ul>
+            <li>
+              <div class="cards-card-image"><picture><img src="https://www.vodafone.es/c/statics/imagen/mov/icon-configurador.svg" alt="Configura tu tarifa"></picture></div>
+              <div class="cards-card-body"><p><strong><a href="#">Configura tu tarifa</a></strong></p></div>
+            </li>
+            <li>
+              <div class="cards-card-image"><picture><img src="https://www.vodafone.es/c/statics/imagen/mov/icon-promo.svg" alt="Promo de la semana"></picture></div>
+              <div class="cards-card-body"><p><strong><a href="#">Promo de la semana</a></strong></p></div>
+            </li>
+            <li>
+              <div class="cards-card-image"><picture><img src="https://www.vodafone.es/c/statics/imagen/mov/icon-bundle.svg" alt="Fibra, móvil y TV"></picture></div>
+              <div class="cards-card-body"><p><strong><a href="#">Todo: Fibra, móvil y TV</a></strong></p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARDS NO-IMAGES BLOCK - Pricing Cards -->
+    <div class="section">
+      <div>
+        <span class="test-label">CARDS NO-IMAGES BLOCK - Pricing Cards</span>
+        <div class="cards no-images block" data-block-name="cards" data-block-status="loaded">
+          <ul>
+            <li>
+              <div class="cards-card-body">
+                <p>Tarifa exclusiva web</p>
+                <p><strong>11</strong>€/mes</p>
+                <p>Precio final</p>
+                <p>Línea móvil <strong>30GB</strong></p>
+                <p>A velocidad 5G</p>
+                <p><a href="#" class="button secondary">Más info</a></p>
+                <p><a href="#" class="button">Lo quiero</a></p>
+              </div>
+              <div></div>
+            </li>
+            <li>
+              <div class="cards-card-body">
+                <p>Oferta especial <strong>-30%</strong></p>
+                <p><strong>39</strong>€/mes</p>
+                <p>3 meses, luego 56€</p>
+                <p>Fibra <strong>600Mb</strong></p>
+                <p>2 líneas móviles <strong>ilimitadas</strong></p>
+                <p>Vodafone <strong>TV</strong></p>
+                <p><a href="#" class="button secondary">Más info</a></p>
+                <p><a href="#" class="button">Lo quiero</a></p>
+              </div>
+              <div></div>
+            </li>
+            <li>
+              <div class="cards-card-body">
+                <p><strong>43</strong>€/mes</p>
+                <p>Precio final</p>
+                <p>Fibra <strong>600Mb</strong></p>
+                <p>Línea móvil <strong>ilimitada</strong></p>
+                <p>Primeros 60GB a velocidad 5G</p>
+                <p><a href="#" class="button secondary">Más info</a></p>
+                <p><a href="#" class="button">Lo quiero</a></p>
+              </div>
+              <div></div>
+            </li>
+            <li>
+              <div class="cards-card-body">
+                <p>La más vendida</p>
+                <p>Oferta especial <strong>-29%</strong></p>
+                <p><strong>49</strong>€/mes</p>
+                <p>3 meses, luego 69€</p>
+                <p>Fibra <strong>600Mb</strong></p>
+                <p>2 líneas móviles <strong>ilimitadas</strong></p>
+                <p>Vodafone <strong>TV</strong></p>
+                <p><a href="#" class="button secondary">Más info</a></p>
+                <p><a href="#" class="button">Lo quiero</a></p>
+              </div>
+              <div></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARDS BLOCK - Product Photo Grid -->
+    <div class="section">
+      <div>
+        <span class="test-label">CARDS BLOCK - Product Photo Grid</span>
+        <h2><strong>Móviles, dispositivos y tecnología desde 0€</strong></h2>
+        <div class="cards block" data-block-name="cards" data-block-status="loaded">
+          <ul>
+            <li>
+              <div class="cards-card-image"><picture><img src="https://www.vodafone.es/ss/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1700063006254&ssbinary=true&v=20260107122741" alt="Tecnología desde 0€"></picture></div>
+              <div class="cards-card-body"><p><strong><a href="#">Tecnología desde 0€</a></strong></p></div>
+            </li>
+            <li>
+              <div class="cards-card-image"><picture><img src="https://www.vodafone.es/ss/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1700062057910&ssbinary=true&v=20250915122520" alt="Móviles"></picture></div>
+              <div class="cards-card-body"><p><strong><a href="#">Móviles</a></strong></p></div>
+            </li>
+            <li>
+              <div class="cards-card-image"><picture><img src="https://www.vodafone.es/ss/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1700062774619&ssbinary=true&v=20251203020140" alt="Tablets y ordenadores"></picture></div>
+              <div class="cards-card-body"><p><strong><a href="#">Tablets y ordenadores</a></strong></p></div>
+            </li>
+            <li>
+              <div class="cards-card-image"><picture><img src="https://www.vodafone.es/ss/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1700062774670&ssbinary=true&v=20251203020302" alt="Smartwatch"></picture></div>
+              <div class="cards-card-body"><p><strong><a href="#">Smartwatch</a></strong></p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARDS BLOCK - Feature Benefits -->
+    <div class="section">
+      <div>
+        <span class="test-label">CARDS BLOCK - Feature Benefits</span>
+        <h2><strong>Lo mejor de ser de Vodafone</strong></h2>
+        <div class="cards block" data-block-name="cards" data-block-status="loaded">
+          <ul>
+            <li>
+              <div class="cards-card-image"><picture><img src="https://www.vodafone.es/c/statics/imagen/mov/icon-plan-amigo.svg" alt="Plan amigo"></picture></div>
+              <div class="cards-card-body">
+                <p><strong>Plan amigo</strong></p>
+                <p>50€ para ti y 50€ para tu amigo si contrata Fibra + Móvil.</p>
+                <p><a href="#">Descubre cómo</a></p>
+              </div>
+            </li>
+            <li>
+              <div class="cards-card-image"><picture><img src="https://www.vodafone.es/c/statics/imagen/mov/icon-5g.svg" alt="Red 5G"></picture></div>
+              <div class="cards-card-body">
+                <p><strong>Tenemos la mejor Red 5G</strong></p>
+                <p>Navegas a máxima velocidad con 5G, la mejor Red del mercado.</p>
+              </div>
+            </li>
+            <li>
+              <div class="cards-card-image"><picture><img src="https://www.vodafone.es/c/statics/imagen/mov/icon-securenet.svg" alt="Secure Net"></picture></div>
+              <div class="cards-card-body">
+                <p><strong>Secure Net</strong></p>
+                <p>Protege tus dispositivos de virus, robo de datos y amenazas.</p>
+              </div>
+            </li>
+            <li>
+              <div class="cards-card-image"><picture><img src="https://www.vodafone.es/c/statics/imagen/mov/icon-multisim.svg" alt="MultiSIM"></picture></div>
+              <div class="cards-card-body">
+                <p><strong>MultiSIM OneNumber</strong></p>
+                <p>Utiliza tu número en hasta 4 dispositivos.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARDS NO-IMAGES BLOCK - Plan Chooser -->
+    <div class="section">
+      <div>
+        <span class="test-label">CARDS NO-IMAGES BLOCK - Plan Chooser</span>
+        <h2><strong>Elige tu plan y vente a Vodafone</strong></h2>
+        <div class="cards no-images block" data-block-name="cards" data-block-status="loaded">
+          <ul>
+            <li>
+              <div class="cards-card-body">
+                <p><strong>Fibra y móvil</strong></p>
+                <p>Descubre nuestros planes de fibra + móvil, con o sin televisión, y configura tu tarifa a medida al mejor precio.</p>
+                <p><a href="#">Ver ofertas internet y móvil</a></p>
+              </div>
+              <div></div>
+            </li>
+            <li>
+              <div class="cards-card-body">
+                <p><strong>Líneas móviles</strong></p>
+                <p>¿Buscas tarifas móviles sin permanencia, con llamadas y datos ilimitados y hasta roaming incluido?</p>
+                <p><a href="#">Ver tarifas móvil</a></p>
+              </div>
+              <div></div>
+            </li>
+            <li>
+              <div class="cards-card-body">
+                <p><strong>Fibra óptica</strong></p>
+                <p>Navega y disfruta de Internet en casa sin interrupciones y con mínima latencia.</p>
+                <p><a href="#">Ver tarifas fibra en casa</a></p>
+              </div>
+              <div></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNS BLOCK - CTA Banner -->
+    <div class="section light">
+      <div>
+        <span class="test-label">COLUMNS BLOCK - CTA Banner</span>
+        <div class="columns columns-2-cols block" data-block-name="columns" data-block-status="loaded">
+          <div>
+            <div class="columns-img-col">
+              <picture><img src="https://www.vodafone.es/ss/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1700062453525&ssbinary=true&v=20251029104115" alt="Configura tu tarifa" loading="lazy"></picture>
+            </div>
+            <div>
+              <p><strong>Configura tu tarifa a medida</strong></p>
+              <p>Y ahora llévate fibra 1Gb ¡a precio de 600Mb durante 3 meses!</p>
+              <p><a href="#" class="button">Configurar tarifa</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNS BLOCK - Content + Image -->
+    <div class="section light">
+      <div>
+        <span class="test-label">COLUMNS BLOCK - Content + Image</span>
+        <div class="columns columns-2-cols block" data-block-name="columns" data-block-status="loaded">
+          <div>
+            <div>
+              <h2>Vodafone TV</h2>
+              <p>Elige el contenido que más te gusta: cine, series, deportes... Todos los packs incluyen más de 100 canales.</p>
+              <p>Desde <strong>5</strong>€/mes</p>
+              <p><a href="#" class="button">Descubre Vodafone TV</a></p>
+            </div>
+            <div class="columns-img-col">
+              <picture><img src="https://www.vodafone.es/c/statics/imagen/tv-mobile.jpg?v=20251002122323" alt="Vodafone TV" loading="lazy"></picture>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNS BLOCK - Plan Amigo -->
+    <div class="section light">
+      <div>
+        <span class="test-label">COLUMNS BLOCK - Plan Amigo</span>
+        <div class="columns columns-2-cols block" data-block-name="columns" data-block-status="loaded">
+          <div>
+            <div>
+              <p>Plan Amigo</p>
+              <p><strong>¡50€ para ti y 50€ para tu amigo!</strong></p>
+              <p>Además, si traes a otro amigo, <strong>te llevas un premio extra.</strong></p>
+              <p><a href="#" class="button">Recomienda Vodafone</a></p>
+            </div>
+            <div class="columns-img-col">
+              <picture><img src="https://www.vodafone.es/c/statics/imagen/mov/thank-you-asistida-m.png" alt="Plan Amigo" loading="lazy"></picture>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    // Apply semantic classes to no-images pricing cards (mirrors cards.js decoration)
+    document.querySelectorAll('.cards.no-images .cards-card-body').forEach((body) => {
+      const paragraphs = [...body.querySelectorAll(':scope > p')];
+      let priceIdx = -1;
+      paragraphs.forEach((p, i) => {
+        const strong = p.querySelector('strong');
+        if (strong && /^\d+$/.test(strong.textContent.trim()) && p.textContent.includes('€')) {
+          priceIdx = i;
+        }
+      });
+      if (priceIdx >= 0) {
+        for (let i = 0; i < priceIdx; i++) paragraphs[i].classList.add('card-label');
+        paragraphs[priceIdx].classList.add('card-price');
+        if (priceIdx + 1 < paragraphs.length && !paragraphs[priceIdx + 1].querySelector('a')) {
+          paragraphs[priceIdx + 1].classList.add('card-subtitle');
+        }
+      }
+      for (let i = paragraphs.length - 1; i >= 0; i--) {
+        if (paragraphs[i].querySelector('a')) paragraphs[i].classList.add('card-cta');
+        else break;
+      }
+    });
+  </script>
+</body>
+</html>

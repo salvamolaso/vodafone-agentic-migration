@@ -1,19 +1,29 @@
+/*
+ * Cards Block - Vodafone
+ * Supports: icon quick-links, product photo grid, feature benefit cards,
+ * and "no-images" pricing/plan cards
+ */
+
+/* ===== Base Cards ===== */
 .cards > ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-100);
+  border-radius: var(--border-radius-m);
+  overflow: hidden;
+  transition: box-shadow var(--transition-base);
 }
 
-.cards .cards-card-body {
-  margin: 16px;
+.cards > ul > li:hover {
+  box-shadow: var(--shadow-md);
 }
 
 .cards .cards-card-image {
@@ -24,4 +34,277 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.cards .cards-card-body {
+  padding: var(--spacing-m);
+}
+
+.cards .cards-card-body p {
+  margin: 8px 0;
+  font-size: var(--body-font-size-s);
+  color: var(--text-color-secondary);
+}
+
+.cards .cards-card-body p:first-child {
+  margin-top: 0;
+}
+
+.cards .cards-card-body strong {
+  color: var(--text-color);
+  font-weight: 700;
+  font-size: var(--body-font-size-m);
+}
+
+.cards .cards-card-body a:any-link {
+  color: var(--link-color);
+  font-size: var(--body-font-size-s);
+  text-decoration: underline;
+}
+
+.cards .cards-card-body a:hover {
+  color: var(--link-hover-color);
+}
+
+/* ===== Icon Cards variant (icon quick-links) ===== */
+/* When cards have small SVG icons and short text, display as horizontal bar */
+.cards:has(> ul > li .cards-card-image img[src*="icon"]) > ul,
+.cards:has(> ul > li .cards-card-image img[src*="svg"]) > ul {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--color-gray-100);
+  border-radius: var(--border-radius-m);
+  overflow: hidden;
+}
+
+.cards > ul > li:has(.cards-card-image img[src*="icon"]),
+.cards > ul > li:has(.cards-card-image img[src*="svg"]) {
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-s);
+  padding: var(--spacing-m);
+  border-right: 1px solid var(--color-gray-100);
+}
+
+.cards > ul > li:has(.cards-card-image img[src*="icon"]):last-child,
+.cards > ul > li:has(.cards-card-image img[src*="svg"]):last-child {
+  border-right: none;
+}
+
+.cards > ul > li:has(.cards-card-image img[src*="icon"]) .cards-card-image,
+.cards > ul > li:has(.cards-card-image img[src*="svg"]) .cards-card-image {
+  flex-shrink: 0;
+}
+
+.cards > ul > li:has(.cards-card-image img[src*="icon"]) .cards-card-image img,
+.cards > ul > li:has(.cards-card-image img[src*="svg"]) .cards-card-image img {
+  width: 32px;
+  height: 32px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.cards > ul > li:has(.cards-card-image img[src*="icon"]) .cards-card-body,
+.cards > ul > li:has(.cards-card-image img[src*="svg"]) .cards-card-body {
+  padding: 0;
+}
+
+.cards > ul > li:has(.cards-card-image img[src*="icon"]):hover,
+.cards > ul > li:has(.cards-card-image img[src*="svg"]):hover {
+  box-shadow: none;
+  background-color: var(--color-light-gray);
+}
+
+/* ===== No-images variant (pricing/plan cards) ===== */
+.cards.no-images > ul {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+}
+
+.cards.no-images > ul::-webkit-scrollbar {
+  height: 4px;
+}
+
+.cards.no-images > ul::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray-200);
+  border-radius: var(--border-radius-pill);
+}
+
+/* Card item */
+.cards.no-images > ul > li {
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+  background-color: var(--color-white);
+  border: 1px solid #eee;
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.cards.no-images > ul > li:hover {
+  border-color: var(--color-red);
+  box-shadow: var(--shadow-md);
+}
+
+/* Card body layout */
+.cards.no-images .cards-card-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  font-size: var(--body-font-size-m);
+  line-height: 1.5;
+  color: var(--text-color);
+}
+
+/* Base paragraph styling for no-images cards */
+.cards.no-images .cards-card-body p {
+  font-size: var(--body-font-size-s);
+  color: var(--text-color);
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+/* Label/badge (e.g., "Tarifa exclusiva web", "La más vendida") */
+.cards.no-images .cards-card-body p.card-label {
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  color: var(--color-red);
+  margin: 0 0 4px;
+}
+
+/* Price paragraph */
+.cards.no-images .cards-card-body p.card-price {
+  font-size: var(--body-font-size-m);
+  color: var(--text-color);
+  margin: 0 0 2px;
+}
+
+/* Large price number */
+.cards.no-images .cards-card-body p.card-price strong {
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--text-color);
+  line-height: 1;
+  letter-spacing: -1px;
+  vertical-align: baseline;
+}
+
+/* Subtitle (e.g., "Precio final", "3 meses, luego 56€") */
+.cards.no-images .cards-card-body p.card-subtitle {
+  font-size: var(--body-font-size-xs);
+  color: var(--text-color-muted);
+  margin: 0 0 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-gray-100);
+}
+
+/* Bold feature values (e.g., "600Mb", "ilimitadas", "TV") */
+.cards.no-images .cards-card-body strong {
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+/* CTA paragraphs - push first one to bottom */
+.cards.no-images .cards-card-body p.card-cta {
+  margin-bottom: 0;
+}
+
+.cards.no-images .cards-card-body p.card-cta:first-of-type,
+.cards.no-images .cards-card-body p.card-cta:not(.card-cta + .card-cta) {
+  margin-top: auto;
+}
+
+.cards.no-images .cards-card-body p.card-cta + p.card-cta {
+  margin-top: 8px;
+}
+
+/* Button container paragraphs - push to bottom */
+.cards.no-images .cards-card-body .button-container {
+  margin-top: auto;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.cards.no-images .cards-card-body .button-container + .button-container {
+  margin-top: 8px;
+}
+
+/* All CTA links in no-images cards - full-width pill buttons */
+.cards.no-images .cards-card-body p.card-cta a:any-link {
+  display: block;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 28px;
+  border-radius: var(--border-radius-pill);
+  font-size: var(--button-font-size);
+  text-decoration: none;
+  transition: var(--button-transition);
+}
+
+/* Second-to-last CTA as secondary (outline) button */
+.cards.no-images .cards-card-body p.card-cta:nth-last-of-type(2) a:any-link {
+  background-color: transparent;
+  border: 2px solid var(--color-near-black);
+  color: var(--color-near-black);
+}
+
+.cards.no-images .cards-card-body p.card-cta:nth-last-of-type(2) a:hover {
+  background-color: var(--color-near-black);
+  color: var(--color-white);
+}
+
+/* Last CTA as primary (red) button */
+.cards.no-images .cards-card-body p.card-cta:last-of-type a:any-link {
+  background-color: var(--color-red);
+  border: 2px solid var(--color-red);
+  color: var(--color-white);
+}
+
+.cards.no-images .cards-card-body p.card-cta:last-of-type a:hover {
+  background-color: var(--color-red-dark);
+  border-color: var(--color-red-dark);
+}
+
+/* Second column (empty in no-images) is hidden */
+.cards.no-images > ul > li > div:last-child:empty {
+  display: none;
+}
+
+/* Desktop */
+@media (width >= 600px) {
+  .cards.no-images > ul {
+    flex-wrap: nowrap;
+  }
+
+  .cards.no-images > ul > li {
+    flex: 1 1 0;
+    min-width: 220px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards > ul {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .cards.no-images > ul > li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .cards.no-images .cards-card-body p.card-price strong {
+    font-size: 64px;
+  }
 }

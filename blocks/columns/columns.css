@@ -1,10 +1,12 @@
+/*
+ * Columns Block - Vodafone
+ * Two-column layouts for CTA banners (Plan Amigo) and content sections (Vodafone TV)
+ */
+
 .columns > div {
   display: flex;
   flex-direction: column;
-}
-
-.columns img {
-  width: 100%;
+  gap: var(--spacing-l);
 }
 
 .columns > div > div {
@@ -15,19 +17,55 @@
   order: 0;
 }
 
+.columns img {
+  width: 100%;
+  border-radius: var(--border-radius-m);
+}
+
 .columns > div > .columns-img-col img {
   display: block;
 }
 
+/* Text column styling */
+.columns > div > div:not(.columns-img-col) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.columns > div > div:not(.columns-img-col) h2 {
+  font-size: var(--heading-font-size-l);
+  margin-top: 0;
+}
+
+.columns > div > div:not(.columns-img-col) p {
+  font-size: var(--body-font-size-m);
+  color: var(--text-color-secondary);
+}
+
+.columns > div > div:not(.columns-img-col) a.button:any-link {
+  align-self: flex-start;
+}
+
+/* Desktop */
 @media (width >= 900px) {
   .columns > div {
     align-items: center;
-    flex-direction: unset;
-    gap: 24px;
+    flex-direction: row;
+    gap: var(--spacing-xxl);
   }
 
   .columns > div > div {
     flex: 1;
     order: unset;
+  }
+
+  .columns > div > div:not(.columns-img-col) h2 {
+    font-size: var(--heading-font-size-xl);
+  }
+
+  .columns img {
+    border-radius: var(--border-radius-l);
   }
 }
